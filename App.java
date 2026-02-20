@@ -15,12 +15,22 @@ public class App {
             System.out.println("2: Buscar pedido");
             System.out.println("3: Modificar pedido");
             System.out.println("4: Realizar venta");
+            System.out.println("5. Salir del sistema");
             switch (sc.nextInt()) {
                 case 1:
                     m.IngPedido(r);
                     break;
                 case 2:
                     m.MostrarPedido(r);
+                    break;
+                case 3:
+                    m.ModificarPedido(r);
+                    break;
+                case 4:
+                    m.RealizarVenta(r);
+                    break;
+                case 5:
+                    seguir = false;
                     break;
                 default:
                     break;

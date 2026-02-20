@@ -5,19 +5,21 @@ public class ObjFastFood {
     private int Cantidad;
     private double Total;
     private int NumPedido;
+    private boolean EstadoPedido;
 
     public ObjFastFood() {
     }
 
     
 
-    public ObjFastFood(int tipoComida, int tamano, double precio, int cantidad, double total, int numPedido) {
+    public ObjFastFood(int tipoComida, int tamano, double precio, int cantidad, double total, int numPedido, boolean estadoPedido) {
         TipoComida = tipoComida;
         Tamano = tamano;
         Precio = precio;
         Cantidad = cantidad;
         Total = total;
         NumPedido = numPedido;
+        EstadoPedido = estadoPedido;
     }   
 
 
@@ -68,5 +70,13 @@ public class ObjFastFood {
 
     public void setNumPedido(int NumPedido) {
         this.NumPedido = NumPedido;
+    }
+
+    public boolean isEstadoPedido() {
+        return EstadoPedido;
+    }
+
+    public void setEstadoPedido(boolean estadoPedido) {
+        EstadoPedido = estadoPedido;
     }
 }
