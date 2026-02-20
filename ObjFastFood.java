@@ -1,60 +1,72 @@
 public class ObjFastFood {
     private int TipoComida;
     private int Tamano;
-    private String Desc;
     private double Precio;
-    private double Servicio;
-   
+    private int Cantidad;
+    private double Total;
+    private int NumPedido;
+
     public ObjFastFood() {
     }
 
-    public ObjFastFood(int tipoComida, int tamano, String desc, double precio, double servicio) {
+    
+
+    public ObjFastFood(int tipoComida, int tamano, double precio, int cantidad, double total, int numPedido) {
         TipoComida = tipoComida;
         Tamano = tamano;
-        Desc = desc;
         Precio = precio;
-        Servicio = servicio;
-    }
+        Cantidad = cantidad;
+        Total = total;
+        NumPedido = numPedido;
+    }   
+
+
 
     public int getTipoComida() {
         return TipoComida;
     }
 
-    public void setTipoComida(int tipoComida) {
-        TipoComida = tipoComida;
+    public void setTipoComida(int TipoComida) {
+        this.TipoComida = TipoComida;
     }
 
     public int getTamano() {
         return Tamano;
     }
 
-    public void setTamano(int tamano) {
-        Tamano = tamano;
-    }
-
-    public String getDesc() {
-        return Desc;
-    }
-
-    public void setDesc(String desc) {
-        Desc = desc;
+    public void setTamano(int Tamano) {
+        this.Tamano = Tamano;
     }
 
     public double getPrecio() {
         return Precio;
     }
 
-    public void setPrecio(double precio) {
-        Precio = precio;
+    public void setPrecio(double Precio) {
+        this.Precio = Precio;
     }
 
-    public double getServicio() {
-        return Servicio;
+    public int getCantidad() {
+        return Cantidad;
     }
 
-    public void setServicio(double servicio) {
-        Servicio = servicio;
+    public void setCantidad(int Cantidad) {
+        this.Cantidad = Cantidad;
     }
 
-    
+    public double getTotal() {
+        return Total;
+    }
+
+    public void setTotal(double Total) {
+        this.Total = Total;
+    }
+
+    public int getNumPedido() {
+        return NumPedido;
+    }
+
+    public void setNumPedido(int NumPedido) {
+        this.NumPedido = NumPedido;
+    }
 }

@@ -4,9 +4,11 @@ public class Metodos {
     Scanner sc = new Scanner(System.in);
 
     public ObjFastFood[] IngPedido(ObjFastFood[] r) {
-        ObjFastFood o = new ObjFastFood();
         for (int i = 0; i < r.length; i++) {
+            ObjFastFood o = new ObjFastFood();
             boolean respuestaValida = false;
+            System.out.println("====================================================");
+            System.out.println("Ingresando pedido " + (i + 1) + " de " + r.length);
             System.out.println("Que desea ordenar");
             System.out.println("1: Perro");
             System.out.println("2. Hamburguesa");
@@ -18,15 +20,19 @@ public class Metodos {
                     String Sel = sc.next().trim();
                     if (Sel.equals("1")) {
                         o.setTipoComida(1);
+                        respuestaValida = true;
                         break;
                     } else if (Sel.equals("2")) {
                         o.setTipoComida(2);
+                        respuestaValida = true;
                         break;
                     } else if (Sel.equals("3")) {
                         o.setTipoComida(3);
+                        respuestaValida = true;
                         break;
                     } else if (Sel.equals("4")) {
                         o.setTipoComida(4);
+                        respuestaValida = true;
                         break;
                     } else
                         System.out.println("Opcion Invalida");
@@ -36,6 +42,7 @@ public class Metodos {
                 }
 
             }
+            respuestaValida = false;
             System.out.println("====================================================");
             System.out.println("==============Seleccione un tamaño===============");
             System.out.println("1: Grande");
@@ -46,12 +53,15 @@ public class Metodos {
                     String Sel = sc.next().trim();
                     if (Sel.equals("1")) {
                         o.setTamano(1);
+                        respuestaValida = true;
                         break;
                     } else if (Sel.equals("2")) {
                         o.setTamano(2);
+                        respuestaValida = true;
                         break;
                     } else if (Sel.equals("3")) {
                         o.setTamano(3);
+                        respuestaValida = true;
                         break;
                     } else
                         System.out.println("Opcion Invalida");
@@ -59,9 +69,71 @@ public class Metodos {
                 } catch (Exception e) {
                     System.out.println("Error: Entrada inválida. Intente de nuevo.");
                 }
-                r[i] = o;
             }
+
+            System.out.println("Ingrese el precio:");
+            o.setPrecio(sc.nextDouble());
+
+            System.out.println("Ingrese la cantidad:");
+            o.setCantidad(sc.nextInt());
+
+            o.setTotal(o.getPrecio() * o.getCantidad());
+            o.setNumPedido(i + 1);
+
+            r[i] = o;
         }
         return r;
+    }
+
+    public void MostrarPedido(ObjFastFood[] r) {
+        System.out.println("Ingrese el numero de pedido a buscar:");
+        int numBuscado = sc.nextInt();
+        boolean encontrado = false;
+
+        for (int i = 0; i < r.length; i++) {
+            if (r[i] != null && numBuscado == r[i].getNumPedido()) {
+                System.out.println("====================================================");
+                System.out.println("Numero de pedido: " + r[i].getNumPedido());
+                switch (r[i].getTipoComida()) {
+                    case 1:
+                        System.out.println("Perro");
+                        break;
+                    case 2:
+                        System.out.println("Hamburguesa");
+                        break;
+                    case 3:
+                        System.out.println("Salchipapas");
+                        break;
+                    case 4:
+                        System.out.println("Perra");
+                        break;
+                    default:
+                        break;
+                }
+                switch (r[i].getTamano()) {
+                    case 1:
+                        System.out.println("Grande");
+                        break;
+                    case 2:
+                        System.out.println("Mediano");
+                        break;
+                    case 3:
+                        System.out.println("Pequeño");
+                        break;
+                
+                    default:
+                        break;
+                }
+                System.out.println("Precio: " + r[i].getPrecio());
+                System.out.println("Cantidad: " + r[i].getCantidad());
+                System.out.println("Total: " + r[i].getTotal());
+                System.out.println("====================================================");
+                encontrado = true;
+                break;
+            }
+        }
+        if (!encontrado) {
+            System.out.println("Numero de pedido no encontrado");
+        }
     }
 }
